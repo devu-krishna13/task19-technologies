@@ -5,8 +5,8 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const API_KEY = 'pk_ucyZsOgpafCiGYM4oUblYWMRaQKw3LSW';
-const API_URL = 'https://blogs.task19.com/api/v1/projects/blogs';
+const API_KEY = 'pk_876ad6bf078718a9671673b6a3909617d58b35aa1148bede';
+const API_URL = 'https://writepost.app/api/v1/projects/blogs?page=1&per_page=100';
 const BASE_URL = 'https://www.task19.com';
 
 const staticPages = [

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight, Linkedin, Facebook, Instagram, Youtube } from 'lucide-react'
 
 const XIcon = (props) => (
@@ -12,18 +12,19 @@ const companyLinks = [
   { label: 'Services', to: '/services' },
   { label: 'Products', to: '/products' },
   { label: 'Shopify Apps', to: '/shopify-apps' },
-  { label: 'Works', to: '/portfolio' },
+  { label: 'Portfolio', to: '/portfolio' },
   // { label: 'Careers', to: '/careers' },
   { label: 'Contact Us', to: '/contact' },
 ]
 
 const serviceLinks = [
-  { label: 'WordPress Development', to: '/services/wordpress-development' },
   { label: 'Shopify Development', to: '/services/shopify-development' },
-  { label: 'Custom Development', to: '/services/custom-development' },
-  { label: 'Web Development', to: '/services/web-development' },
-  { label: 'Mobile App Development', to: '/services/mobile-app-development' },
-  { label: 'UI/UX Design', to: '/services/ui-ux-design' },
+  { label: 'Shopify B2B Development', to: '/services/shopify-b2b-development' },
+  { label: 'Shopify App Development', to: '/services/shopify-app-development' },
+  { label: 'WooCommerce Development', to: '/services/woocommerce-development' },
+  { label: 'WooCommerce B2B Development', to: '/services/woocommerce-b2b-development' },
+  { label: 'WooCommerce Plugin Development', to: '/services/woocommerce-plugin-development' },
+  { label: 'Custom Software Development', to: '/services/custom-development' },
 ]
 
 const otherLinks = [
@@ -40,7 +41,7 @@ const connectInfo = [
   { label: 'Sales Enquiry', value: 'Sales@task19.com' },
   { label: 'General Enquiry', value: 'info@task19.com' },
   { label: 'HR Enquiry', value: 'Hr@task19.com' },
-  { label: 'Whatsapp (Sales)', value: '+91 70126 39646' },
+  { label: 'WhatsApp (Sales)', value: '+91 70126 39646' },
   { label: 'Locations', value: 'Kochi & Calicut, India' },
 ]
 
@@ -48,11 +49,13 @@ const socialLinks = [
   { icon: Linkedin, href: 'https://www.linkedin.com/company/task19-technologies/', label: 'LinkedIn' },
   { icon: Youtube, href: 'http://www.youtube.com/@Task19Technologies', label: 'Youtube' },
   { icon: Instagram, href: 'https://www.instagram.com/tasknineteen/', label: 'Instagram' },
-  { icon: Facebook, href: 'https://www.facebook.com/share/1BUtfhNHxW/', label: 'Facebook' },
+  { icon: Facebook, href: 'https://www.facebook.com/task19technologies/', label: 'Facebook' },
   { icon: XIcon, href: 'https://x.com/Task19_', label: 'X' },
 ]
 
 export default function Footer() {
+  const location = useLocation();
+  const isHome1 = location.pathname === '/home-1';
   return (
     <footer style={{ backgroundColor: '#050f28', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
       <div className="container py-12 md:py-20">
@@ -61,9 +64,11 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 md:gap-10 mb-12 md:mb-20">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-10 lg:gap-14">
             <div>
-              <h4 className="font-display font-bold leading-tight text-[32px] md:text-[40px] text-white tracking-[-0.02em]">
-                Get started now!
-              </h4>
+              {!isHome1 && (
+                <h4 className="font-display font-bold leading-tight text-[32px] md:text-[40px] text-white tracking-[-0.02em]">
+                  Get started now!
+                </h4>
+              )}
               <p className="text-gray-400 text-base md:text-lg mt-2 md:mt-4">It takes less than a minute of your time.</p>
             </div>
 
@@ -77,13 +82,23 @@ export default function Footer() {
             </div>
           </div>
 
-          <Link
-            to="/contact"
-            className="inline-flex items-center justify-center font-medium transition-colors hover:opacity-90 bg-white rounded-xl md:rounded-2xl px-6 py-3 md:px-8 md:py-3.5 text-sm md:text-[15px] shadow-sm flex-shrink-0"
-            style={{ color: '#000000' }}
-          >
-            Request a quote <span className="ml-2 md:ml-3 font-normal">→</span>
-          </Link>
+          {isHome1 ? (
+            <a
+              href="#enquiry-form"
+              className="inline-flex items-center justify-center font-medium transition-colors hover:opacity-90 bg-white rounded-xl md:rounded-2xl px-6 py-3 md:px-8 md:py-3.5 text-sm md:text-[15px] shadow-sm flex-shrink-0"
+              style={{ color: '#000000' }}
+            >
+              Request a quote <span className="ml-2 md:ml-3 font-normal">→</span>
+            </a>
+          ) : (
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center font-medium transition-colors hover:opacity-90 bg-white rounded-xl md:rounded-2xl px-6 py-3 md:px-8 md:py-3.5 text-sm md:text-[15px] shadow-sm flex-shrink-0"
+              style={{ color: '#000000' }}
+            >
+              Request a quote <span className="ml-2 md:ml-3 font-normal">→</span>
+            </Link>
+          )}
         </div>
 
         {/* Links Grid */}

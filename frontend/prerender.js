@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 // The routes you want to pre-render for SEO
 const routes = [
   '/',
+  '/home-1',
   '/about',
   '/services',
   '/contact',
@@ -30,9 +31,15 @@ const DIST_DIR = path.resolve(__dirname, 'dist');
 async function prerender() {
   console.log('Starting prerender process...');
   
-  // 1. Serve the built dist folder locally
+  // 1. Serve the built dist folder locally (always serve fresh dist/index.html for routes, never stale prerendered HTML)
   const app = express();
-  app.use(express.static(DIST_DIR));
+  app.use((req, res, next) => {
+    if (!path.extname(req.path)) {
+      return res.sendFile(path.resolve(DIST_DIR, 'index.html'));
+    }
+    next();
+  });
+  app.use(express.static(DIST_DIR, { index: false }));
   // Fallback to index.html for client-side routing
   app.use((req, res) => {
     res.sendFile(path.resolve(DIST_DIR, 'index.html'));

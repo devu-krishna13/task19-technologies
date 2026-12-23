@@ -10,9 +10,13 @@ const navLinks = [
   { 
     label: 'Services', 
     to: '/services',
-    children: [
-      { label: 'WordPress Development', to: '/services/wordpress-development' },
+        children: [
       { label: 'Shopify Development', to: '/services/shopify-development' },
+      { label: 'Shopify B2B Development', to: '/services/shopify-b2b-development' },
+      { label: 'Shopify App Development', to: '/services/shopify-app-development' },
+      { label: 'WooCommerce Development', to: '/services/woocommerce-development' },
+      { label: 'WooCommerce B2B Development', to: '/services/woocommerce-b2b-development' },
+      { label: 'WooCommerce Plugin Development', to: '/services/woocommerce-plugin-development' },
       { label: 'Custom Development', to: '/services/custom-development' }
     ]
   },
@@ -88,12 +92,12 @@ export default function Header() {
                     )}
                   </Link>
                   {link.children && (
-                    <div className="absolute top-[100%] left-1/2 -translate-x-1/2 mt-2 w-56 bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden py-3" style={{ zIndex: 110 }}>
+                    <div className="absolute top-[100%] left-1/2 -translate-x-1/2 mt-2 w-72 bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.1)] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden py-3" style={{ zIndex: 110 }}>
                       {link.children.map(child => (
                         <Link 
                           key={child.label} 
                           to={child.to}
-                          className="block px-6 py-3 text-[15px] font-medium transition-colors whitespace-nowrap"
+                          className="block px-6 py-2 text-[14px] font-medium transition-colors whitespace-nowrap"
                           style={{ color: '#000' }}
                           onMouseOver={(e) => e.target.style.color = '#2563eb'}
                           onMouseOut={(e) => e.target.style.color = '#000'}

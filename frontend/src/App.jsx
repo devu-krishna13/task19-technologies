@@ -5,9 +5,14 @@ import MainLayout from './layouts/MainLayout'
 import PageLoader from './components/ui/PageLoader'
 
 const Home = lazy(() => import('./pages/Home'))
+const Home1 = lazy(() => import('./pages/Home1'))
 const About = lazy(() => import('./pages/About'))
 const Services = lazy(() => import('./pages/Services'))
 const ShopifyServices = lazy(() => import('./pages/services/ShopifyServices'))
+const ShopifyAppDevelopment = lazy(() => import('./pages/services/ShopifyAppDevelopment'))
+const ShopifyB2BDevelopment = lazy(() => import('./pages/services/ShopifyB2BDevelopment'))
+const WooCommercePluginDevelopment = lazy(() => import('./pages/services/WooCommercePluginDevelopment'))
+const WooCommerceB2BDevelopment = lazy(() => import('./pages/services/WooCommerceB2BDevelopment'))
 const WebDevelopment = lazy(() => import('./pages/services/WebDevelopment'))
 const CustomDevelopment = lazy(() => import('./pages/services/CustomDevelopment'))
 const MobileAppDevelopment = lazy(() => import('./pages/services/MobileAppDevelopment'))
@@ -63,6 +68,7 @@ export default function App() {
         <Suspense fallback={<PageLoader />}>
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Home />} />
+            <Route path="/home-1" element={<Home1 />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/d2c-store-setup" element={<D2CStoreSetup />} />
@@ -71,6 +77,19 @@ export default function App() {
             <Route path="/services/custom-shopify-apps" element={<CustomShopifyAppsPhase />} />
             <Route path="/services/wordpress-development" element={<WordPressPhase />} />
             <Route path="/services/shopify-development" element={<ShopifyServices />} />
+            <Route path="/services/shopify-app-development" element={<ShopifyAppDevelopment />} />
+            <Route path="/services/shopify-b2b-development" element={<ShopifyB2BDevelopment />} />
+            <Route path="/services/woocommerce-development" element={<WooCommerceDevelopment />} />
+            <Route path="/services/woocommerce-plugin-development" element={<WooCommercePluginDevelopment />} />
+            <Route path="/services/woocommerce-b2b-development" element={<WooCommerceB2BDevelopment />} />
+            
+            {/* Direct slug aliases from PDF Sitemap */}
+            <Route path="/shopify-development" element={<ShopifyServices />} />
+            <Route path="/shopify-app-development" element={<ShopifyAppDevelopment />} />
+            <Route path="/shopify-b2b-development" element={<ShopifyB2BDevelopment />} />
+            <Route path="/woocommerce-development" element={<WooCommerceDevelopment />} />
+            <Route path="/woocommerce-plugin-development" element={<WooCommercePluginDevelopment />} />
+            <Route path="/woocommerce-b2b-development" element={<WooCommerceB2BDevelopment />} />
             <Route path="/services/custom-development" element={<CustomDevelopment />} />
             {/* Shopify-focused services */}
             <Route path="/services/shopify" element={<ShopifyServices />} />

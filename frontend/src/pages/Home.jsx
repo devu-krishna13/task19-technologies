@@ -228,43 +228,15 @@ const valuePillars = [
   }
 ]
 
-const API_KEY = 'pk_ucyZsOgpafCiGYM4oUblYWMRaQKw3LSW';
-const API_URL = 'https://blogs.task19.com/api/v1/projects/blogs';
-
-const transformBlog = (apiBlog) => {
-  const firstSectionWithText = apiBlog.sections?.find(s => s.text_content) || {};
-
-  const image = apiBlog.cover_image
-    ? `https://blogs.task19.com${apiBlog.cover_image}`
-    : 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=360&fit=crop';
-
-  const slug = apiBlog.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-  const dateObj = new Date(apiBlog.created_at);
-
-  return {
-    ...apiBlog,
-    title: apiBlog.title,
-    slug: slug,
-    image: image,
-    excerpt: apiBlog.excerpt || (firstSectionWithText.text_content ? firstSectionWithText.text_content.replace(/<[^>]*>?/gm, '').replace(/&nbsp;/g, ' ').trim().substring(0, 150) + '...' : ''),
-    category: 'Latest Updates',
-    date: dateObj.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-    readTime: '5 min read',
-  };
-}
+import { getPosts, transformBlog } from '../utils/blogApi'
 
 export default function Home() {
   const [recentBlogs, setRecentBlogs] = useState([]);
   const [blogsLoading, setBlogsLoading] = useState(true);
 
   useEffect(() => {
-    fetch(API_URL, {
-      headers: {
-        'Accept': 'application/json',
-        'X-API-KEY': API_KEY
-      }
-    })
-      .then(res => res.json())
+    const controller = new AbortController();
+    getPosts({ page: 1, perPage: 3, signal: controller.signal })
       .then(data => {
         if (data && data.blogs) {
           setRecentBlogs(data.blogs.map(transformBlog).slice(0, 3));
@@ -272,9 +244,12 @@ export default function Home() {
         setBlogsLoading(false);
       })
       .catch(err => {
-        console.error(err);
-        setBlogsLoading(false);
+        if (err.name !== 'AbortError') {
+          console.error(err);
+          setBlogsLoading(false);
+        }
       });
+    return () => controller.abort();
   }, []);
   return (
     <>
