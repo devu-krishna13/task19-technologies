@@ -73,7 +73,7 @@ export default function Header() {
             </Link>
 
             {/* Desktop Nav Pill */}
-            <nav className="hidden lg:flex items-center bg-white h-14 rounded-full shadow-lg relative px-8 xl:px-12 gap-5 xl:gap-7" aria-label="Main navigation">
+            <nav className="hidden xl:flex items-center bg-white h-14 rounded-full shadow-lg relative px-8 xl:px-12 gap-5 xl:gap-7" aria-label="Main navigation">
               {navLinks.map((link) => (
                 <div key={link.label} className="relative group h-full flex items-center">
                   <Link
@@ -112,7 +112,7 @@ export default function Header() {
             </nav>
 
             {/* Right Actions Pill */}
-            <div className="hidden lg:flex items-center bg-white h-14 rounded-full shadow-lg" style={{ paddingLeft: '12px', paddingRight: '12px', gap: '12px' }}>
+            <div className="hidden xl:flex items-center bg-white h-14 rounded-full shadow-lg" style={{ paddingLeft: '12px', paddingRight: '12px', gap: '12px' }}>
               <a href="tel:+917012639646" className="w-10 h-10 flex items-center justify-center transition-colors hover:opacity-80" style={{ backgroundColor: '#f3f4f6', borderRadius: '12px' }}>
                 <Phone className="w-4 h-4" style={{ color: '#000' }} />
               </a>
@@ -124,7 +124,7 @@ export default function Header() {
             {/* Mobile Toggle Pill */}
             <button
               type="button"
-              className="lg:hidden flex items-center justify-center w-14 h-14 rounded-full shadow-lg text-white transition-colors border border-white/20"
+              className="xl:hidden flex items-center justify-center w-14 h-14 rounded-full shadow-lg text-white transition-colors border border-white/20"
               style={{ backgroundColor: '#0D1B4C' }}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
@@ -144,7 +144,7 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-[#050f28] bg-opacity-95 backdrop-blur-xl pt-28 px-6 pb-8 lg:hidden overflow-y-auto flex flex-col justify-start"
+            className="fixed inset-0 bg-[#050f28] bg-opacity-95 backdrop-blur-xl pt-28 px-6 pb-8 xl:hidden overflow-y-auto flex flex-col justify-start"
             style={{ zIndex: 90 }}
           >
             {/* Nav Links */}

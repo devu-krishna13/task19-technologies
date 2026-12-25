@@ -5,10 +5,15 @@ import { CheckCircle, ArrowLeft, ExternalLink, Quote, FileDown, ShieldCheck, Zap
 import { portfolioItems } from '../constants/data'
 import FAQAccordion from '../components/ui/FAQAccordion'
 import CTASection from '../components/ui/CTASection'
+import CadfourCaseStudy from './CadfourCaseStudy'
 
 export default function CaseStudy() {
   const { slug } = useParams()
   const item = portfolioItems.find(p => p.slug === slug) || portfolioItems[0]
+
+  if (slug === 'cadfour') {
+    return <CadfourCaseStudy />
+  }
 
   return (
     <>

@@ -116,7 +116,7 @@ export default function ShopifyB2BDevelopment() {
   return (
     <>
       <SEO 
-        title="Shopify Plus B2B Store Development Services — Task19"
+        title="Shopify B2B Development Services | Task19"
         description="Certified Shopify Plus agency engineering enterprise B2B wholesale portals, customer-specific pricing catalogs, Net terms, and seamless ERP integrations."
         canonical="https://www.task19.com/services/shopify-b2b-development"
       />

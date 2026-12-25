@@ -1,6 +1,14 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # 301 redirect non-www task19.com to https://www.task19.com
+  RewriteCond %{HTTP_HOST} ^task19\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.task19.com/$1 [R=301,L]
+
+  # 301 redirect /home-1 to https://www.task19.com/
+  RewriteRule ^home-1/?$ https://www.task19.com/ [R=301,L]
+
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

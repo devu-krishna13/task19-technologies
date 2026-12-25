@@ -55,7 +55,7 @@ const socialLinks = [
 
 export default function Footer() {
   const location = useLocation();
-  const isHome1 = location.pathname === '/home-1';
+  const isHome1 = location.pathname === '/' || location.pathname === '/home-1';
   return (
     <footer style={{ backgroundColor: '#050f28', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
       <div className="container py-12 md:py-20">

@@ -4,8 +4,8 @@ import { AnimatePresence } from 'framer-motion'
 import MainLayout from './layouts/MainLayout'
 import PageLoader from './components/ui/PageLoader'
 
-const Home = lazy(() => import('./pages/Home'))
 const Home1 = lazy(() => import('./pages/Home1'))
+const EcommerceDevelopment = lazy(() => import('./pages/EcommerceDevelopment'))
 const About = lazy(() => import('./pages/About'))
 const Services = lazy(() => import('./pages/Services'))
 const ShopifyServices = lazy(() => import('./pages/services/ShopifyServices'))
@@ -67,8 +67,9 @@ export default function App() {
       <AnimatePresence mode="wait">
         <Suspense fallback={<PageLoader />}>
           <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/home-1" element={<Home1 />} />
+            <Route path="/" element={<Home1 />} />
+            <Route path="/home-1" element={<Navigate to="/" replace />} />
+            <Route path="/ecommerce-development" element={<EcommerceDevelopment />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/d2c-store-setup" element={<D2CStoreSetup />} />

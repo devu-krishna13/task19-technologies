@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, Star, Phone, Mail, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -185,7 +185,18 @@ const alsoFromTask19 = [
 ];
 
 export default function Home1() {
+  const location = useLocation();
   const [projectFilter, setProjectFilter] = useState('all');
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace('#', '');
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+  }, [location.hash]);
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -219,9 +230,9 @@ export default function Home1() {
   return (
     <div className="bg-white !text-[#0f172a] font-body">
       <SEO
-        title="Shopify B2B Development for Wholesalers | Task19"
+        title="Shopify B2B Agency for Wholesalers | Task19"
         description="Task19 builds Shopify B2B stores for wholesalers and distributors: customer-specific pricing, trade logins and bulk ordering, without Shopify Plus. Shopify Select Partner."
-        canonical="https://www.task19.com/home-1"
+        canonical="https://www.task19.com/"
         image="https://www.task19.com/images/home-1/social-share.png"
       />
 
@@ -240,7 +251,7 @@ export default function Home1() {
               transition={{ duration: 0.5 }}
             >
               <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 !text-[#4f46e5] !text-xs font-semibold tracking-wide mb-5">
-                Shopify B2B and wholesale specialists
+                Shopify B2B agency for wholesalers
               </span>
 
               <h1 className="font-display font-bold !text-[#0f172a] leading-[1.12] tracking-tight mb-5 !text-[32px] sm:!text-[42px] lg:!text-[48px]">
